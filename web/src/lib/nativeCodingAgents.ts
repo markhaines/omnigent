@@ -115,7 +115,7 @@ export const NATIVE_CODING_AGENTS = [
     harness: "claude-native",
     wrapperLabel: "claude-code-native-ui",
     subagentWrapperLabel: "claude-code-native-ui-subagent",
-    displayName: "Claude Code",
+    displayName: "Claude Max", // estate-only: Max seat vs Ateme seat
     iconKind: "claude",
     sortRank: 10,
     capabilities: ["permissionMode", "modelPicker"],

@@ -66,6 +66,8 @@ const DISPLAY_NAMES: Record<string, string> = {
   nessie: "Nessie",
   polly: "Polly",
   debby: "Debby",
+  // estate-only: the Ateme work-seat agent reads as a Claude harness in the picker.
+  Ateme: "Claude Ateme",
 };
 
 /**

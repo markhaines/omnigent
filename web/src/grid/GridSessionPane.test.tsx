@@ -397,6 +397,7 @@ it("shows each cell's session controls and targets that session's permission mod
   const second = within(screen.getByRole("region", { name: "second" }));
   expect(second.getByText("Host for second")).toBeInTheDocument();
   expect(second.getByRole("button", { name: "Configure session" })).toBeEnabled();
+  expect(second.getByTestId("grid-harness-status")).toHaveAccessibleName("Claude Max");
   fireEvent.pointerDown(second.getByRole("button", { name: "Permission mode: Manual" }), {
     button: 0,
   });

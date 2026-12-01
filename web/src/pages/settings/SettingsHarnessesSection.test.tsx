@@ -505,7 +505,7 @@ describe("Harnesses grid", () => {
     fireEvent.change(screen.getByTestId("harness-search"), { target: { value: "codex" } });
 
     expect(screen.getByText("Codex")).toBeTruthy();
-    expect(screen.queryByText("Claude Code")).toBeNull();
+    expect(screen.queryByText("Claude Max")).toBeNull();
   });
 
   it("shows only ready harnesses under the Installed filter", () => {
@@ -563,8 +563,7 @@ describe("Harnesses grid catalog rows", () => {
       "harness-claude-native:open",
     );
     // The link is named by its harness, as the card's open part, and nothing overrides that name.
-    expect(card("claude-native")).toHaveAttribute("aria-label", "Claude Code");
-    expect(card("claude-native")).toHaveAccessibleName("Claude Code");
+        expect(card("claude-native")).toHaveAccessibleName("Claude Max");
     // Its status and description stay available to screen readers as its description.
     expect(card("claude-native")).toHaveAccessibleDescription(
       expect.stringContaining("Configured"),
@@ -572,7 +571,7 @@ describe("Harnesses grid catalog rows", () => {
     expect(card("claude-native")).toHaveAccessibleDescription(
       expect.stringContaining("Anthropic’s agent for coding and development workflows."),
     );
-    expect(screen.getByRole("button", { name: "Claude Code settings" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Claude Max settings" })).toHaveAttribute(
       "data-settings-control",
       "harness-claude-native:settings",
     );
@@ -627,8 +626,8 @@ describe("Harness page catalog rows", () => {
     renderHarnesses("claude-native");
 
     const detailRow = document.querySelector('[data-settings-item="harness-claude-native-detail"]');
-    expect(detailRow).toContainElement(screen.getByRole("heading", { name: "Claude Code" }));
-    const tabList = screen.getByRole("tablist", { name: "Claude Code view" });
+    expect(detailRow).toContainElement(screen.getByRole("heading", { name: "Claude Max" }));
+    const tabList = screen.getByRole("tablist", { name: "Claude Max view" });
     expect(detailRow).toContainElement(tabList);
     expect(tabList).toHaveAttribute("data-settings-control", "harness-claude-native-detail:tab");
   });
@@ -743,7 +742,7 @@ describe("Harness details", () => {
     hosts = [{ ...ONLINE, gateway_inference: { "claude-native": true } }];
     renderHarnesses("claude-native");
 
-    expect(screen.getByRole("heading", { name: "Claude Code" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Claude Max" })).toBeTruthy();
     // Counts and rows cover this harness's family only.
     expect(screen.getByRole("tab", { name: "MCP servers · 2" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Skills · 1" })).toBeTruthy();
@@ -1144,7 +1143,7 @@ describe("Harness details", () => {
 
     expect(
       screen.getByText(
-        "No Claude subscription or API key on my-laptop, so new sessions can’t use Claude Code.",
+        "No Claude subscription or API key on my-laptop, so new sessions can’t use Claude Max.",
       ),
     ).toBeTruthy();
   });

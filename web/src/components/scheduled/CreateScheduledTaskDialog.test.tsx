@@ -229,7 +229,7 @@ vi.mock("@/shell/NewChatDialog", () => ({
           onClick={() =>
             onSelectAgent(
               testAgent("ag_claude_native", "claude-native-ui", {
-                display_name: "Claude Code",
+                display_name: "Claude Max",
                 harness: "claude-native",
               }),
             )
@@ -321,7 +321,7 @@ vi.mock("@/shell/NewChatDialog", () => ({
 const AGENTS: AvailableAgent[] = [
   testAgent("ag_1", "polly", { display_name: "Polly", harness: "claude-sdk" }),
   testAgent("ag_claude_native", "claude-native-ui", {
-    display_name: "Claude Code",
+    display_name: "Claude Max",
     harness: "claude-native",
   }),
 ];
@@ -1868,7 +1868,7 @@ describe("CreateScheduledTaskDialog submit", () => {
       name: "Nightly",
       prompt: "Do it",
       // Default agent = first after sortAgentsForDisplay (harness rows rank
-      // first, so the Claude Code harness is the default) — matches NewChatDialog.
+      // first, so the Claude Max harness is the default) — matches NewChatDialog.
       agentId: "ag_claude_native",
       // Default schedule model is daily at 09:00.
       rrule: "FREQ=DAILY;BYHOUR=9;BYMINUTE=0",
@@ -4013,7 +4013,7 @@ describe("automation trigger type", () => {
       expect(screen.getByTestId("task-trigger-type-note")).toHaveTextContent(
         "Saving replaces the Slack trigger. The next run starts a new polling session that watches Jira.",
       );
-      expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Code");
+      expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Max");
       expect(screen.queryByTestId("schedule-preset-trigger")).not.toBeInTheDocument();
       expect(screen.getByTestId("create-scheduled-task-submit")).toBeDisabled();
       type("task-trigger-scope", "ES");
@@ -5383,7 +5383,7 @@ describe("editing template prompts", () => {
           : "Applies to new sessions started for matching items.",
       );
       expect(screen.queryByTestId("task-worker-model-trigger")).not.toBeInTheDocument();
-      await select("task-worker-agent-trigger", "Claude Code");
+      await select("task-worker-agent-trigger", "Claude Max");
       openAutomationSection("Run setup");
       await select("task-worker-model-trigger", "Opus");
       await select("task-worker-effort-trigger", "High");
@@ -5414,7 +5414,7 @@ describe("editing template prompts", () => {
           editingTask={{ ...task, prompt: input.prompt }}
         />,
       );
-      expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Code");
+      expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Max");
       openAutomationSection("Run setup");
       expect(screen.getByTestId("task-worker-model-trigger")).toHaveTextContent("Opus");
       expect(screen.getByTestId("task-worker-effort-trigger")).toHaveTextContent("High");
@@ -5643,7 +5643,7 @@ describe("editing template prompts", () => {
       fireEvent.keyDown(screen.getByTestId(id), { key: "Enter" });
       fireEvent.click(await screen.findByRole("option", { name }));
     };
-    await select("task-worker-agent-trigger", "Claude Code");
+    await select("task-worker-agent-trigger", "Claude Max");
     await select("task-worker-permission-trigger", "Auto");
     // Claude's Auto isn't a Codex mode.
     await select("task-worker-agent-trigger", "Codex");
@@ -5668,7 +5668,7 @@ describe("editing template prompts", () => {
         info: { session_create_permission_modes: supported },
       });
       fireEvent.keyDown(screen.getByTestId("task-worker-agent-trigger"), { key: "Enter" });
-      fireEvent.click(await screen.findByRole("option", { name: "Claude Code" }));
+      fireEvent.click(await screen.findByRole("option", { name: "Claude Max" }));
       if (!supported) {
         expect(screen.queryByTestId("task-worker-permission-trigger")).not.toBeInTheDocument();
         return;
@@ -5788,7 +5788,7 @@ describe("editing template prompts", () => {
         fireEvent.click(await screen.findByRole("option", { name: "laptop" }));
       }
       fireEvent.keyDown(screen.getByTestId("task-worker-agent-trigger"), { key: "Enter" });
-      fireEvent.click(await screen.findByRole("option", { name: "Claude Code" }));
+      fireEvent.click(await screen.findByRole("option", { name: "Claude Max" }));
       const submit = screen.getByTestId("create-scheduled-task-submit");
       if (change === "sandbox") {
         fireEvent.keyDown(screen.getByTestId("task-host-trigger"), { key: "Enter" });
@@ -5854,7 +5854,7 @@ describe("editing template prompts", () => {
     fireEvent.click(await screen.findByRole("option", { name: "laptop" }));
     // A worker edit while on the host must not keep the host's placement.
     fireEvent.keyDown(screen.getByTestId("task-worker-agent-trigger"), { key: "Enter" });
-    fireEvent.click(await screen.findByRole("option", { name: "Claude Code" }));
+    fireEvent.click(await screen.findByRole("option", { name: "Claude Max" }));
     fireEvent.keyDown(screen.getByTestId("task-host-trigger"), { key: "Enter" });
     fireEvent.click(await screen.findByTestId("task-host-sandbox-option"));
     const submit = screen.getByTestId("create-scheduled-task-submit");
@@ -6065,7 +6065,7 @@ describe("editing triggers saved with a header", () => {
       fireEvent.keyDown(screen.getByTestId(id), { key: "Enter" });
       fireEvent.click(await screen.findByRole("option", { name }));
     };
-    await select("task-worker-agent-trigger", "Claude Code");
+    await select("task-worker-agent-trigger", "Claude Max");
     await select("task-worker-model-trigger", "Opus");
     await select("task-worker-effort-trigger", "High");
     fireEvent.click(screen.getByTestId("create-scheduled-task-submit"));
@@ -6083,7 +6083,7 @@ describe("editing triggers saved with a header", () => {
 
     rerender(<CreateScheduledTaskDialog open={false} {...props} />);
     rerender(<CreateScheduledTaskDialog open {...props} editingTask={{ ...task, prompt }} />);
-    expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Code");
+    expect(screen.getByTestId("task-worker-agent-trigger")).toHaveTextContent("Claude Max");
     expect(screen.getByTestId("task-worker-model-trigger")).toHaveTextContent("Opus");
     expect(screen.getByTestId("task-worker-effort-trigger")).toHaveTextContent("High");
     expect(screen.getByTestId("task-trigger-condition-0-value")).toHaveValue("hi");
@@ -7084,7 +7084,7 @@ describe("creating an automation from a session", () => {
     id: "conv_src",
     title: "Weekly rubric",
     agentId: "ag_claude_native",
-    agentName: "Claude Code",
+    agentName: "Claude Max",
     hostId: "host_1",
     workspace: "/home/me/repo",
     labels: {},

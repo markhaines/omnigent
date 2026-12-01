@@ -277,7 +277,7 @@ describe("SubagentsPanel", () => {
     renderPanel({ rootSessionId: "conv_root" });
 
     const main = screen.getByTestId("subagent-main-row");
-    expect(main).toHaveTextContent("Claude Code");
+    expect(main).toHaveTextContent("Claude Max");
     expect(main).not.toHaveTextContent("claude-native-ui");
     expect(main.querySelector('[data-harness-icon="claude"]')).toHaveClass("size-5");
   });
@@ -627,7 +627,7 @@ describe("SubagentsPanel", () => {
     expect(within(row).queryByText("1eca7625-9d2f-4c6b-8a31-7f5e2c0d4b8a")).toBeNull();
   });
 
-  it("uses native logos for Claude Code, Codex, OpenCode, and Kiro child rows", () => {
+  it("uses native logos for Claude Max, Codex, OpenCode, and Kiro child rows", () => {
     mockChildTree({
       conv_root: [
         childInfo({
@@ -1375,7 +1375,7 @@ describe("SubagentsPanel", () => {
     expect(llmSpawned).not.toHaveTextContent("researcher");
   });
 
-  it("shows the Task description for Claude Code sub-agents, never the hex id", () => {
+  it("shows the Task description for Claude Max sub-agents, never the hex id", () => {
     // A Claude sub-agent's title is "<agentType>:<subagentId>", a per-parent
     // uniqueness key ending in an opaque hex id. Splitting it left the rail
     // showing bare ids — in a 21-worker wave, 17 indistinguishable rows. The

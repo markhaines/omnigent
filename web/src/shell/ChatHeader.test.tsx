@@ -536,8 +536,8 @@ describe("ChatHeader — conversation breadcrumb", () => {
   });
 
   it.each([
-    ["claude-native-ui", "claude-code-native-ui", "Claude Code"],
-    ["claude-native-ui", null, "Claude Code"],
+    ["claude-native-ui", "claude-code-native-ui", "Claude Max"],
+    ["claude-native-ui", null, "Claude Max"],
     ["codex-native-ui", "codex-native-ui", "Codex"],
   ] as const)("uses the product name for %s with wrapper %s", (name, wrapperLabel, displayName) => {
     renderHeader({
@@ -554,7 +554,7 @@ describe("ChatHeader — conversation breadcrumb", () => {
   });
 
   it("names the product, not the internal wrapper row, on a native sub-agent", () => {
-    // A Claude Code Task child is bound to its parent's `claude-native-ui`
+    // A Claude Max Task child is bound to its parent's `claude-native-ui`
     // agent — an Omnigent internal the server hides everywhere else
     // (`public_agent_name`). The wrapper label names the product instead.
     renderHeader({
@@ -566,7 +566,7 @@ describe("ChatHeader — conversation breadcrumb", () => {
       boundAgent: { id: "a1", name: "claude-native-ui" },
       wrapperLabel: "claude-code-native-ui-subagent",
     });
-    expect(screen.getByText("Claude Code")).toBeInTheDocument();
+    expect(screen.getByText("Claude Max")).toBeInTheDocument();
     expect(screen.queryByText("claude-native-ui")).toBeNull();
   });
 
@@ -584,7 +584,7 @@ describe("ChatHeader — conversation breadcrumb", () => {
       boundAgent: { id: "a1", name: "claude-native-ui" },
       wrapperLabel: "claude-code-native-ui-subagent",
     });
-    expect(screen.getByText("Claude Code")).toBeInTheDocument();
+    expect(screen.getByText("Claude Max")).toBeInTheDocument();
     expect(screen.queryByText("general-purpose")).toBeNull();
   });
 

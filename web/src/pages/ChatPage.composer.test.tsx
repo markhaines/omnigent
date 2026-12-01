@@ -2798,7 +2798,7 @@ describe("Composer model/effort label", () => {
     expect(menu.queryByText("Harnesses")).toBeNull();
     expect(menu.queryByText("Edit")).toBeNull();
     expect(menu.getAllByRole("menuitem")).toHaveLength(1);
-    const row = menu.getByRole("menuitem", { name: "Claude Code: Opus" });
+    const row = menu.getByRole("menuitem", { name: "Claude Max: Opus" });
     expect(within(row).getByText("Opus")).toHaveClass("text-right");
     expect(screen.queryByRole("menuitemcheckbox")).toBeNull();
     fireEvent.keyDown(row, { key: "ArrowRight" });
@@ -3006,7 +3006,7 @@ describe("Composer model/effort label", () => {
         })}
       />,
     );
-    expect(screen.getByTestId("composer-agent-config-value")).toHaveTextContent("Claude Code");
+    expect(screen.getByTestId("composer-agent-config-value")).toHaveTextContent("Claude Max");
     // The gear is still present so the user can open the config modal.
     expect(screen.getByTestId("composer-config-gear")).toBeTruthy();
   });
@@ -3059,7 +3059,7 @@ describe("Composer model/effort label", () => {
     expect(label()).not.toHaveTextContent("gpt-4o-mini");
   });
 
-  it("names the vendor, not the Task subagent_type, on a Claude Code sub-agent", () => {
+  it("names the vendor, not the Task subagent_type, on a Claude Max sub-agent", () => {
     // A claude-native sub-agent child has no model of its own, so the label
     // takes the identity fallback. Its `subAgentName` is Claude's own
     // `subagent_type` ("general-purpose") and it reuses the parent's
@@ -3082,11 +3082,11 @@ describe("Composer model/effort label", () => {
           showModels: false,
           showEffort: false,
           wrapperLabel: "claude-code-native-ui-subagent",
-          readOnlyReason: "Claude Code sub-agents are read-only",
+          readOnlyReason: "Claude Max sub-agents are read-only",
         })}
       />,
     );
-    expect(label()).toHaveTextContent("Claude Code");
+    expect(label()).toHaveTextContent("Claude Max");
     expect(label()).not.toHaveTextContent("General-purpose");
   });
 
@@ -3111,7 +3111,7 @@ describe("Composer model/effort label", () => {
         })}
       />,
     );
-    expect(screen.getByTestId("composer-agent-config-value")).toHaveTextContent("Claude Code");
+    expect(screen.getByTestId("composer-agent-config-value")).toHaveTextContent("Claude Max");
   });
 
   it("surfaces a cursor-native session's model from the override", () => {
@@ -5664,7 +5664,7 @@ describe("Composer slash-command highlight overlay", () => {
 
   // A slash command followed by args; only the leading token should tint.
   const COMMAND_PROMPT =
-    "/cross-review have Claude Code implement GH issue #<number>, then have Codex review";
+    "/cross-review have Claude Max implement GH issue #<number>, then have Codex review";
 
   it("tints only the token for a command with args (args stay default)", () => {
     render(<Composer {...composerProps()} />);

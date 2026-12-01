@@ -184,14 +184,14 @@ describe("ApprovalCard — binary approve/reject", () => {
       requestedSchema: {},
     } as const;
     const { rerender } = render(<ApprovalCard {...props} status="pending" response={null} />);
-    expect(screen.getByText(/Claude Code/)).toBeDefined();
+    expect(screen.getByText(/Claude Max/)).toBeDefined();
     expect(screen.queryByText(/claude_native_permission/)).toBeNull();
     expect(screen.queryByText(/pre_tool_use/)).toBeNull();
 
     // Same mapping on the responded pill (the state that lingers in the
     // transcript after the verdict).
     rerender(<ApprovalCard {...props} status="responded" response={{ action: "accept" }} />);
-    expect(screen.getByText(/Claude Code/)).toBeDefined();
+    expect(screen.getByText(/Claude Max/)).toBeDefined();
     expect(screen.queryByText(/claude_native_permission/)).toBeNull();
     // A plain tool approval has no content of its own, so the gating
     // message is the only record of WHAT was approved — it stays.
@@ -2472,7 +2472,7 @@ describe("ElicitationCard — prompts mirrored from a sub-agent", () => {
 
   it("names and links the child session on pending and responded cards", () => {
     // WHY: the parent can run a different harness than the child, so a card
-    // tagged "Claude Code" in a Codex chat must say which sub-agent asked.
+    // tagged "Claude Max" in a Codex chat must say which sub-agent asked.
     const cache = { conv_parent: [childSession()] };
     const { unmount } = renderCard(elicitationItem(), cache);
     const requester = screen.getByTestId("approval-card-requester");

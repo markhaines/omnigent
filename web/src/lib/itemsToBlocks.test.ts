@@ -455,7 +455,7 @@ describe("itemsToBlocks — historical error attribution", () => {
 
       expect(errors.map((error) => error.title)).toEqual([
         "Polly ran into an error during this turn.",
-        "Claude Code ran into an error during this turn.",
+        "Claude Max ran into an error during this turn.",
         undefined,
       ]);
       expect(errors.map((error) => error.ctx.agent)).toEqual([null, null, null]);
@@ -629,7 +629,7 @@ describe("itemsToBlocks — answered question and plan cards", () => {
       },
     });
     // Keyed off the call's item id so re-hydration converges, and stamped
-    // with the vendor so the card still reads "Claude Code".
+    // with the vendor so the card still reads "Claude Max".
     expect(card.ctx.itemId).toBe("fc_c1:answer");
     expect(card.policyName).toBe("claude_native_permission");
     expect(castAskUserQuestionPayload(card.askUserQuestion)?.questions).toHaveLength(2);

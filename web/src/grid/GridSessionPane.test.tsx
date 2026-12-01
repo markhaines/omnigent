@@ -302,7 +302,7 @@ it("shows each cell's session controls and targets that session's permission mod
   const second = within(screen.getByRole("region", { name: "second" }));
   // The harness is read-only here; models are switched full screen.
   expect(second.getByText("Host for second")).toBeInTheDocument();
-  expect(second.getByTestId("grid-harness-status")).toHaveAccessibleName("Claude Code");
+  expect(second.getByTestId("grid-harness-status")).toHaveAccessibleName("Claude Max");
   fireEvent.pointerDown(second.getByRole("button", { name: "Permission mode: Manual" }), {
     button: 0,
   });

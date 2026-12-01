@@ -487,7 +487,7 @@ describe("Harnesses grid", () => {
     fireEvent.change(screen.getByTestId("harness-search"), { target: { value: "codex" } });
 
     expect(screen.getByText("Codex")).toBeTruthy();
-    expect(screen.queryByText("Claude Code")).toBeNull();
+    expect(screen.queryByText("Claude Max")).toBeNull();
   });
 
   it("shows only ready harnesses under the Installed filter", () => {
@@ -544,8 +544,8 @@ describe("Harnesses grid catalog rows", () => {
       "data-settings-control",
       "harness-claude-native:open",
     );
-    expect(card("claude-native")).toHaveAccessibleName("Claude Code");
-    expect(screen.getByRole("button", { name: "Claude Code settings" })).toHaveAttribute(
+    expect(card("claude-native")).toHaveAccessibleName("Claude Max");
+    expect(screen.getByRole("button", { name: "Claude Max settings" })).toHaveAttribute(
       "data-settings-control",
       "harness-claude-native:settings",
     );
@@ -600,8 +600,8 @@ describe("Harness page catalog rows", () => {
     renderHarnesses("claude-native");
 
     const detailRow = document.querySelector('[data-settings-item="harness-claude-native-detail"]');
-    expect(detailRow).toContainElement(screen.getByRole("heading", { name: "Claude Code" }));
-    const tabList = screen.getByRole("tablist", { name: "Claude Code view" });
+    expect(detailRow).toContainElement(screen.getByRole("heading", { name: "Claude Max" }));
+    const tabList = screen.getByRole("tablist", { name: "Claude Max view" });
     expect(detailRow).toContainElement(tabList);
     expect(tabList).toHaveAttribute("data-settings-control", "harness-claude-native-detail:tab");
   });
@@ -716,7 +716,7 @@ describe("Harness details", () => {
     hosts = [{ ...ONLINE, gateway_inference: { "claude-native": true } }];
     renderHarnesses("claude-native");
 
-    expect(screen.getByRole("heading", { name: "Claude Code" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Claude Max" })).toBeTruthy();
     // Counts and rows cover this harness's family only.
     expect(screen.getByRole("tab", { name: "MCP servers · 2" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Skills · 1" })).toBeTruthy();
@@ -1117,7 +1117,7 @@ describe("Harness details", () => {
 
     expect(
       screen.getByText(
-        "No Claude subscription or API key on my-laptop, so new sessions can’t use Claude Code.",
+        "No Claude subscription or API key on my-laptop, so new sessions can’t use Claude Max.",
       ),
     ).toBeTruthy();
   });

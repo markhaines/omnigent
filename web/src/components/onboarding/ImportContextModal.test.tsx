@@ -84,7 +84,7 @@ describe("ImportContextModal – harness tabs", () => {
 
     const tabs = harnessTabs();
     expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false", "false"]);
-    expect(screen.getByRole("tab", { name: "Claude Code" })).toBe(tabs[0]);
+    expect(screen.getByRole("tab", { name: "Claude Max" })).toBe(tabs[0]);
     expect(screen.getByRole("tab", { name: "Codex" })).toBe(tabs[1]);
     expect(screen.getByRole("tab", { name: "Cursor" })).toBe(tabs[2]);
     expect(screen.getByText("Your setup is ready")).toBeTruthy();

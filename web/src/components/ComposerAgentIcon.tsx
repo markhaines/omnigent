@@ -31,6 +31,8 @@ const HARNESS_ICONS: Record<string, { src: string; invertInDark: boolean; classN
   },
 };
 
+const ATEME_TINT = { filter: "hue-rotate(125deg)" };
+
 export function ComposerAgentIcon({
   agent,
   className,
@@ -53,11 +55,14 @@ export function ComposerAgentIcon({
   const iconKind = isBuiltInGenie(agent) ? "genie" : nativeAgent?.iconKind;
   const product = iconKind ? HARNESS_ICONS[iconKind] : undefined;
   const FallbackIcon = iconForAgent(agent);
+  // estate-only: tint the Ateme work agent green so it stands apart from Claude Code
+  const tint = agent.name.toLowerCase() === "ateme" ? ATEME_TINT : undefined;
   return product ? (
     <img
       src={product.src}
       alt=""
       aria-hidden="true"
+      style={tint}
       data-harness-icon={iconKind}
       className={cn(
         "size-4 shrink-0 object-contain",
@@ -68,6 +73,7 @@ export function ComposerAgentIcon({
     />
   ) : (
     <FallbackIcon
+      style={tint}
       className={cn("size-4 shrink-0", className)}
       aria-hidden="true"
       data-harness-icon={iconKind}

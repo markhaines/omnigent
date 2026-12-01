@@ -1132,6 +1132,8 @@ const COMPOSER_HARNESS_ICONS: Record<
   },
 };
 
+const ATEME_TINT = { filter: "hue-rotate(125deg)" };
+
 export function ComposerAgentIcon({
   agent,
   className,
@@ -1152,11 +1154,14 @@ export function ComposerAgentIcon({
   const nativeAgent = nativeCodingAgentForAvailableAgent(agent);
   const product = nativeAgent ? COMPOSER_HARNESS_ICONS[nativeAgent.iconKind] : undefined;
   const FallbackIcon = iconForAgent(agent);
+  // estate-only: tint the Ateme work agent green so it stands apart from Claude Code
+  const tint = agent.name.toLowerCase() === "ateme" ? ATEME_TINT : undefined;
   return product ? (
     <img
       src={product.src}
       alt=""
       aria-hidden="true"
+      style={tint}
       className={cn(
         "size-4 shrink-0 object-contain",
         product.className,
@@ -1165,7 +1170,7 @@ export function ComposerAgentIcon({
       )}
     />
   ) : (
-    <FallbackIcon className={cn("size-4 shrink-0", className)} aria-hidden="true" />
+    <FallbackIcon style={tint} className={cn("size-4 shrink-0", className)} aria-hidden="true" />
   );
 }
 

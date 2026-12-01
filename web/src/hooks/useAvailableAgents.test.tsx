@@ -371,7 +371,7 @@ describe("useAvailableAgents", () => {
       expect(result.current.isPlaceholderData).toBe(false);
     });
 
-    // Native terminal wrappers show product names ("Claude Code" / "Pi").
+    // Native terminal wrappers show product names ("Claude Max" / "Pi").
     // nessie's and debby's lowercase slugs are
     // title-cased to "Nessie" / "Debby". A regression in DISPLAY_NAMES
     // would surface the raw slug to users. Other agents pass their name through as the
@@ -385,7 +385,7 @@ describe("useAvailableAgents", () => {
       {
         id: "ag_native",
         name: "claude-native-ui",
-        display_name: "Claude Code",
+        display_name: "Claude Max",
         description: null,
         harness: "claude-native",
         skills: [],
@@ -488,7 +488,7 @@ describe("useAvailableAgents", () => {
     // Only the stock wrappers carry the vendor label; a custom agent on the same
     // native harness keeps its own name and its own row, never folded away.
     expect((result.current.data ?? []).map((a) => [a.id, a.display_name])).toEqual([
-      ["ag_native", "Claude Code"],
+      ["ag_native", "Claude Max"],
       ["ag_kiro", "Kiro"],
       ["ag_teamresearch", "Teamresearch"],
       ["ag_autoresearch", "Autoresearch"],
@@ -557,7 +557,7 @@ describe("useAvailableAgents", () => {
       });
 
       expect((result.current.data ?? []).map((a) => [a.id, a.display_name])).toEqual([
-        ["ag_native", "Claude Code"],
+        ["ag_native", "Claude Max"],
       ]);
     },
   );
@@ -641,7 +641,7 @@ describe("useAvailableAgents", () => {
           // single-layer strip leaves "claude-native-ui (fork conv_9)"
           // (not a built-in name), so the clone leaks into the picker;
           // once enriched its claude-native harness resolves to the
-          // "Claude Code" display name, surfacing as a DUPLICATE of the
+          // "Claude Max" display name, surfacing as a DUPLICATE of the
           // built-in. agentRootName peels every layer so it drops by
           // name before it is ever enriched.
           {
@@ -665,7 +665,7 @@ describe("useAvailableAgents", () => {
       expect(result.current.isPlaceholderData).toBe(false);
     });
 
-    // One built-in + one custom. A second "Claude Code" row (from
+    // One built-in + one custom. A second "Claude Max" row (from
     // ag_clone/ag_clone2 leaking) means shadow-dropping regressed —
     // ag_clone2 specifically guards the nested fork-of-fork case that
     // surfaces as a duplicate built-in; ag_doc missing means Mine
@@ -676,7 +676,7 @@ describe("useAvailableAgents", () => {
       {
         id: "ag_native",
         name: "claude-native-ui",
-        display_name: "Claude Code",
+        display_name: "Claude Max",
         description: null,
         harness: "claude-native",
         skills: [],
@@ -757,7 +757,7 @@ describe("useAvailableAgents", () => {
       {
         id: "ag_claude",
         name: "claude-native-ui",
-        display_name: "Claude Code",
+        display_name: "Claude Max",
         description: null,
         harness: "claude-native",
         skills: [],
@@ -1083,7 +1083,7 @@ describe("prefetchAvailableAgentDetails", () => {
   it("is a no-op when sessionId is absent (catalog agent)", async () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const agent = testAgent("ag_native", "claude-native-ui", {
-      display_name: "Claude Code",
+      display_name: "Claude Max",
       harness: null,
     });
     queryClient.setQueryData(["available-agents"], [agent]);

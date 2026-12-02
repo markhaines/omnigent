@@ -115,7 +115,7 @@ export const NATIVE_CODING_AGENTS = [
     harness: "claude-native",
     wrapperLabel: "claude-code-native-ui",
     subagentWrapperLabel: "claude-code-native-ui-subagent",
-    displayName: "Claude Max", // estate-only: Max seat vs Ateme seat
+    displayName: "Claude", // estate-only: the host picks the seat (Max or Ateme), so the row is just Claude
     iconKind: "claude",
     sortRank: 10,
     capabilities: ["permissionMode", "modelPicker"],

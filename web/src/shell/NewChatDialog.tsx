@@ -1107,6 +1107,23 @@ export function matchSkillInvocation(
  * @param entries Entries from listing the host's home directory.
  * @returns The home directory path, or ``null`` when it can't be derived.
  */
+/** estate-only: the Ateme OneDrive, the working folder of every Ateme work host. */
+export const ATEME_WORKSPACE = "/Users/mark/Library/CloudStorage/OneDrive-ATEME";
+
+/**
+ * estate-only: the working directory a host always opens on, ahead of its
+ * most-recent path. Ateme work hosts (``<mac>-ateme...``) run the Ateme seat
+ * under a redirected HOME, so their home is never where the work is.
+ * ponytail: host-name match + one hardcoded path; move to a host config key
+ * if more hosts need their own default.
+ *
+ * @param hostName The host's registered name, e.g. ``studio-ateme.lan.hainesy.com``.
+ * @returns The forced default workspace, or ``null`` for every other host.
+ */
+export function estateDefaultWorkspace(hostName: string | undefined): string | null {
+  return hostName !== undefined && /^[^.]+-ateme(\.|$)/.test(hostName) ? ATEME_WORKSPACE : null;
+}
+
 export function deriveHomeDir(entries: HostFilesystemEntry[]): string | null {
   const first = entries[0];
   if (!first) return null;
@@ -3543,7 +3560,14 @@ function NewChatLandingContent({
   // The path the once-per-host auto-seed WOULD land on: the most-recent path,
   // else the derived home. Exposed as a memo so we can probe its repo for
   // worktrees before committing to it (see the fork-fresh redirect below).
-  const autoSeedCandidate = useMemo(() => recent[0] ?? derivedHome ?? null, [recent, derivedHome]);
+  // estate-only: an Ateme work host always seeds the Ateme OneDrive, ahead of recents.
+  const estateWorkspace = estateDefaultWorkspace(
+    allHosts.find((host) => host.host_id === selectedHostId)?.name,
+  );
+  const autoSeedCandidate = useMemo(
+    () => estateWorkspace ?? recent[0] ?? derivedHome ?? null,
+    [estateWorkspace, recent, derivedHome],
+  );
   // "Fork fresh from default": when the project defines a default base branch,
   // a fresh new-chat must NOT silently continue in the last-used worktree — it
   // should fork a new branch off that default. The auto-seed can land on a

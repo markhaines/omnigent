@@ -79,6 +79,7 @@ import {
   composerWorktreeHeaderState,
   deriveHomeDir,
   deriveRepoName,
+  estateDefaultWorkspace,
   describeCreateError,
   displayNameForHost,
   harnessUnavailableReasonOnHost,
@@ -1091,6 +1092,25 @@ describe("deriveHomeDir", () => {
     // Nothing to take a parent of → caller leaves the field blank rather
     // than seeding a wrong path.
     expect(deriveHomeDir([])).toBeNull();
+  });
+});
+
+// estate-only: Ateme work hosts always open on the Ateme OneDrive; every
+// other host (including a name that merely contains "ateme") keeps the
+// recent-path / home seed.
+describe("estateDefaultWorkspace", () => {
+  it("forces the OneDrive on an Ateme work host", () => {
+    expect(estateDefaultWorkspace("studio-ateme.lan.hainesy.com")).toBe(
+      "/Users/mark/Library/CloudStorage/OneDrive-ATEME",
+    );
+    expect(estateDefaultWorkspace("mini-ateme")).toBe("/Users/mark/Library/CloudStorage/OneDrive-ATEME");
+  });
+
+  it("leaves every other host alone", () => {
+    expect(estateDefaultWorkspace("studio.lan.hainesy.com")).toBeNull();
+    expect(estateDefaultWorkspace("ateme-build.lan")).toBeNull();
+    expect(estateDefaultWorkspace("mini.ateme-lab.lan")).toBeNull();
+    expect(estateDefaultWorkspace(undefined)).toBeNull();
   });
 });
 

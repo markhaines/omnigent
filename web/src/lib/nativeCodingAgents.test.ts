@@ -130,7 +130,7 @@ describe("nativeWrapperLabelsForAgent", () => {
 describe("nativeCodingAgentForSubagentWrapper", () => {
   it("resolves the vendor that spawned a native sub-agent child", () => {
     expect(nativeCodingAgentForSubagentWrapper("claude-code-native-ui-subagent")?.displayName).toBe(
-      "Claude Max",
+      "Claude",
     );
     expect(nativeCodingAgentForSubagentWrapper("codex-native-ui-subagent")?.displayName).toBe(
       "Codex",
@@ -193,7 +193,7 @@ describe("isNativeTerminalSession", () => {
 });
 
 describe("isFullySupportedNativeCodingAgent", () => {
-  it("is true for exactly Claude Max and Codex", () => {
+  it("is true for exactly Claude and Codex", () => {
     const supported = (NATIVE_CODING_AGENTS as readonly NativeCodingAgentSpec[])
       .filter((a) => a.fullySupported === true)
       .map((a) => a.key);
@@ -254,7 +254,7 @@ describe("nativeCodingAgentForPolicyName", () => {
   // Every synthetic stamp the server bridges currently emit, so a renamed
   // prefix on either side fails here rather than leaking the id to the UI.
   it.each([
-    ["claude_native_permission", "Claude Max"],
+    ["claude_native_permission", "Claude"],
     ["codex_native_command_approval", "Codex"],
     ["codex_native_apply_patch_approval", "Codex"],
     ["cursor_native_permission", "Cursor"],

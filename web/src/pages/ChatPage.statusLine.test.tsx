@@ -518,7 +518,7 @@ describe("composerHarnessLabel", () => {
     expect(composerHarnessLabel(null, "polly", "pi")).toBe("Polly (Pi)");
   });
 
-  // A Claude Max sub-agent's sub_agent_name is the Task tool's
+  // A Claude sub-agent's sub_agent_name is the Task tool's
   // `subagent_type` ("general-purpose"), and the child reuses the parent's
   // claude-native agent row — so without the wrapper the label reads
   // "General-purpose" instead of naming the product running it.
@@ -531,7 +531,7 @@ describe("composerHarnessLabel", () => {
         BRAIN_HARNESS_LABELS,
         "claude-code-native-ui-subagent",
       ),
-    ).toBe("Claude Max");
+    ).toBe("Claude");
     expect(
       composerHarnessLabel(
         null,

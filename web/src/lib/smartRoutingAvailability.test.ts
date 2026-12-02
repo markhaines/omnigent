@@ -218,11 +218,11 @@ describe("hostBacksHarnessWithGateway", () => {
 });
 
 describe("smartRoutingDroppedMessage", () => {
-  const context = { hostName: "machine-2", fallbackAgentName: "Claude Max" };
+  const context = { hostName: "machine-2", fallbackAgentName: "Claude" };
 
   it("blames the server flag, not the host, when routing is off", () => {
     const message = smartRoutingDroppedMessage({ kind: "routing-disabled" }, context);
-    expect(message).toBe("Smart Routing is turned off on this server — switched to Claude Max.");
+    expect(message).toBe("Smart Routing is turned off on this server — switched to Claude.");
     expect(message).not.toContain("machine-2");
   });
 
@@ -231,14 +231,14 @@ describe("smartRoutingDroppedMessage", () => {
   it("blames the server's router set when only the built-in judge is configured", () => {
     const message = smartRoutingDroppedMessage({ kind: "external-router-required" }, context);
     expect(message).toBe(
-      "Smart Routing across harnesses needs the workspace Unity Gateway router on this server — switched to Claude Max.",
+      "Smart Routing across harnesses needs the workspace Unity Gateway router on this server — switched to Claude.",
     );
     expect(message).not.toContain("machine-2");
   });
 
   it("blames registration when a wrapper agent is missing", () => {
     expect(smartRoutingDroppedMessage({ kind: "wrappers-missing" }, context)).toBe(
-      "Smart Routing needs the Claude Max and Codex agents registered on this server — switched to Claude Max.",
+      "Smart Routing needs the Claude and Codex agents registered on this server — switched to Claude.",
     );
   });
 
@@ -248,7 +248,7 @@ describe("smartRoutingDroppedMessage", () => {
         { kind: "harnesses-unready", harnesses: ["codex-native"] },
         context,
       ),
-    ).toBe("Smart Routing needs Codex ready on machine-2 — switched to Claude Max.");
+    ).toBe("Smart Routing needs Codex ready on machine-2 — switched to Claude.");
   });
 
   it("names both arms when both are missing", () => {
@@ -258,7 +258,7 @@ describe("smartRoutingDroppedMessage", () => {
         context,
       ),
     ).toBe(
-      "Smart Routing needs Claude Max and Codex ready on machine-2 — switched to Claude Max.",
+      "Smart Routing needs Claude and Codex ready on machine-2 — switched to Claude.",
     );
   });
 
@@ -269,7 +269,7 @@ describe("smartRoutingDroppedMessage", () => {
         context,
       ),
     ).toBe(
-      "Smart Routing needs Codex running on the workspace Unity Gateway on machine-2 — switched to Claude Max.",
+      "Smart Routing needs Codex running on the workspace Unity Gateway on machine-2 — switched to Claude.",
     );
   });
 
@@ -280,7 +280,7 @@ describe("smartRoutingDroppedMessage", () => {
         context,
       ),
     ).toBe(
-      "Smart Routing needs Claude Max and Codex running on the workspace Unity Gateway on machine-2 — switched to Claude Max.",
+      "Smart Routing needs Claude and Codex running on the workspace Unity Gateway on machine-2 — switched to Claude.",
     );
   });
 

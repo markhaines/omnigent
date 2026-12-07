@@ -1114,16 +1114,16 @@ export const ATEME_WORKSPACE = "/Users/mark/Library/CloudStorage/OneDrive-ATEME"
 
 /**
  * estate-only: the working directory a host always opens on, ahead of its
- * most-recent path. Ateme work hosts (``<mac>-ateme...``) run the Ateme seat
+ * most-recent path. Ateme work hosts (``ateme-<mac>...``) run the Ateme seat
  * under a redirected HOME, so their home is never where the work is.
  * ponytail: host-name match + one hardcoded path; move to a host config key
  * if more hosts need their own default.
  *
- * @param hostName The host's registered name, e.g. ``studio-ateme.lan.hainesy.com``.
+ * @param hostName The host's registered name, e.g. ``ateme-studio.lan.hainesy.com``.
  * @returns The forced default workspace, or ``null`` for every other host.
  */
 export function estateDefaultWorkspace(hostName: string | undefined): string | null {
-  return hostName !== undefined && /^[^.]+-ateme(\.|$)/.test(hostName) ? ATEME_WORKSPACE : null;
+  return hostName !== undefined && /^ateme-(mini|studio|air)(\.|$)/.test(hostName) ? ATEME_WORKSPACE : null;
 }
 
 export function deriveHomeDir(entries: HostFilesystemEntry[]): string | null {

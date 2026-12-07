@@ -1105,10 +1105,10 @@ describe("deriveHomeDir", () => {
 // recent-path / home seed.
 describe("estateDefaultWorkspace", () => {
   it("forces the OneDrive on an Ateme work host", () => {
-    expect(estateDefaultWorkspace("studio-ateme.lan.hainesy.com")).toBe(
+    expect(estateDefaultWorkspace("ateme-studio.lan.hainesy.com")).toBe(
       "/Users/mark/Library/CloudStorage/OneDrive-ATEME",
     );
-    expect(estateDefaultWorkspace("mini-ateme")).toBe("/Users/mark/Library/CloudStorage/OneDrive-ATEME");
+    expect(estateDefaultWorkspace("ateme-mini")).toBe("/Users/mark/Library/CloudStorage/OneDrive-ATEME");
   });
 
   it("leaves every other host alone", () => {

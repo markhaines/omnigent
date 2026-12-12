@@ -6828,11 +6828,13 @@ describe("automation harness settings", () => {
           />
         </CapabilitiesProvider>,
       );
-      // Without the mode the picker has nothing to offer, so it is hidden.
+      // The estate also offers accept-edits and plan when skip is unavailable.
       if (accepted) {
         expect(screen.getByTestId("task-permission-trigger")).toHaveTextContent("Skip permissions");
       } else {
-        expect(screen.queryByTestId("task-permission-trigger")).toBeNull();
+        expect(screen.getByTestId("task-permission-trigger")).toHaveTextContent(
+          "Default permissions",
+        );
       }
       fireEvent.change(screen.getByLabelText("Instructions"), {
         target: { value: "Review again" },

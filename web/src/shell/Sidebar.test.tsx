@@ -926,9 +926,7 @@ describe("Sidebar session list", () => {
     // A client-only temp row has no server session, so its per-row mutations
     // (kebab: rename/delete/archive/move/share) must be suppressed — invoking
     // them would POST to /v1/sessions/temp:* (Polly B-3).
-    mockConversations([
-      conv("temp:0a1b2c3d", "Claude", { title: "new chat", provisional: true }),
-    ]);
+    mockConversations([conv("temp:0a1b2c3d", "Claude", { title: "new chat", provisional: true })]);
     renderSidebar();
 
     // Navigable: the row is still a link into the (soon-to-exist) conversation.
@@ -3627,9 +3625,7 @@ describe("Sidebar project sections", () => {
 
   it("closes the mobile overlay when New session is selected from the project menu", async () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     const onClose = vi.fn();
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
@@ -3651,9 +3647,7 @@ describe("Sidebar project sections", () => {
 
   it("starts a project folder collapsed with its rows hidden", () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     renderSidebar();
 
     // The folder header is present under the (default-expanded) Projects group,
@@ -3666,9 +3660,7 @@ describe("Sidebar project sections", () => {
 
   it("holds the selected session under its collapsed project folder", () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     // Render with the filed session active (a matched /c/:conversationId route
     // so useParams resolves), instead of the default renderSidebar() which
     // mounts at "/".
@@ -3896,9 +3888,7 @@ describe("Sidebar project sections", () => {
 
   it("deletes a project (and all its sessions) from the folder kebab after confirming", async () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     renderSidebar();
 
     // Open the project folder's kebab → "Delete project".
@@ -3920,9 +3910,7 @@ describe("Sidebar project sections", () => {
 
   it("offers a desktop New session shortcut while keeping the mobile menu accessible", async () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     renderSidebar();
 
     const shortcut = screen.getByRole("link", { name: "New session in Customer X" });
@@ -4733,9 +4721,7 @@ describe("Sidebar collapsed project marker", () => {
 
   it("shows no header marker when no filed row has one", () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_plain", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_plain", "Claude", { labels: { omni_project: "Customer X" } })]);
     renderSidebar();
 
     const header = screen.getByRole("button", { name: /^Customer X/ });
@@ -4920,9 +4906,7 @@ describe("Sidebar move-to-project action", () => {
     // deletes anything — it just unfiles, even if it's the last member. No
     // last-session check, no confirmation dialog.
     projectsMock.push("Sprint 42");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Sprint 42" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Sprint 42" } })]);
     renderSidebar();
 
     // Expand the project folder, open the filed row's kebab → project submenu.
@@ -5551,9 +5535,7 @@ describe("Sidebar view options", () => {
 
   it("leaves selection when the grouping changes", () => {
     projectsMock.push("Customer X");
-    mockConversations([
-      conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } }),
-    ]);
+    mockConversations([conv("conv_filed", "Claude", { labels: { omni_project: "Customer X" } })]);
     renderGroupingSidebar();
     fireEvent.click(screen.getByRole("button", { name: /^Customer X/ }));
     fireEvent.click(screen.getByTestId("toggle-selection-mode"));
